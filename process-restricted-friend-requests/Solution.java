@@ -24,13 +24,12 @@ class Solution {
 
   boolean check(Dsu dsu, int[][] restrictions, int leader1, int leader2) {
     return Arrays.stream(restrictions)
-        .allMatch(
-            restriction -> {
-              int l1 = dsu.find(restriction[0]);
-              int l2 = dsu.find(restriction[1]);
+        .allMatch(restriction -> {
+          int l1 = dsu.find(restriction[0]);
+          int l2 = dsu.find(restriction[1]);
 
-              return !((l1 == leader1 && l2 == leader2) || (l1 == leader2 && l2 == leader1));
-            });
+          return !((l1 == leader1 && l2 == leader2) || (l1 == leader2 && l2 == leader1));
+        });
   }
 }
 
