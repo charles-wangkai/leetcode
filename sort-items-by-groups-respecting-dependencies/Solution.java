@@ -16,21 +16,17 @@ class Solution {
     }
 
     Graph groupGraph = new Graph();
-    for (int g : group) {
-      groupGraph.addNode(g);
-    }
-
     Map<Integer, Graph> groupToItemGraph = new HashMap<>();
-    for (int g : groupGraph.nodeToAdjs.keySet()) {
-      groupToItemGraph.put(g, new Graph());
-    }
     for (int i = 0; i < group.length; ++i) {
+      groupGraph.addNode(group[i]);
+
+      groupToItemGraph.putIfAbsent(group[i], new Graph());
       groupToItemGraph.get(group[i]).addNode(i);
     }
 
     for (int i = 0; i < beforeItems.size(); ++i) {
       for (int beforeItem : beforeItems.get(i)) {
-        if (group[i] == group[beforeItem]) {
+        if (group[beforeItem] == group[i]) {
           groupToItemGraph.get(group[i]).addEdge(beforeItem, i);
         } else {
           groupGraph.addEdge(group[beforeItem], group[i]);
@@ -73,14 +69,12 @@ class Graph {
     for (int node : nodeToAdjs.keySet()) {
       nodeToInDegree.put(node, 0);
     }
-
     for (List<Integer> adjs : nodeToAdjs.values()) {
       for (int adj : adjs) {
         nodeToInDegree.put(adj, nodeToInDegree.get(adj) + 1);
       }
     }
 
-    List<Integer> result = new ArrayList<>();
     Queue<Integer> queue = new ArrayDeque<>();
     for (int node : nodeToInDegree.keySet()) {
       if (nodeToInDegree.get(node) == 0) {
@@ -88,6 +82,7 @@ class Graph {
       }
     }
 
+    List<Integer> result = new ArrayList<>();
     while (!queue.isEmpty()) {
       int head = queue.poll();
 
