@@ -16,7 +16,7 @@ class Solution {
           }
 
           int c2 = c1;
-          while (c2 != n - 1 && land[r2][c2 + 1] == 1) {
+          while (c2 != n - 1 && land[r1][c2 + 1] == 1) {
             ++c2;
           }
 
