@@ -1,3 +1,4 @@
+import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -24,7 +25,7 @@ class Solution {
             IntStream.rangeClosed(1, nums.length - 2)
                 .filter(i -> nums[i - 1] <= nums[i + 1])
                 .map(i -> leftLengths[i - 1] + rightLengths[i + 1] + 1))
-        .flatMapToInt(x -> x)
+        .flatMapToInt(Function.identity())
         .max()
         .getAsInt();
   }
