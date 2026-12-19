@@ -3,11 +3,11 @@ class Solution {
     StringBuilder combined = new StringBuilder();
     for (String word : words) {
       combined.append(word);
-      if (combined.length() >= s.length()) {
-        break;
+      if (combined.toString().equals(s)) {
+        return true;
       }
     }
 
-    return combined.toString().equals(s);
+    return false;
   }
 }
