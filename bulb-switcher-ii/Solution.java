@@ -1,35 +1,36 @@
-import java.util.HashSet;
+import java.util.BitSet;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-public class Solution {
+class Solution {
   public int flipLights(int n, int m) {
-    StringBuilder lights = new StringBuilder();
-    for (int i = 0; i < n; i++) {
-      lights.append("1");
-    }
+    BitSet initialState = new BitSet();
+    initialState.set(1, n);
 
-    Set<String> statusSet = new HashSet<>();
-    statusSet.add(lights.toString());
+    Set<BitSet> dp = Set.of(initialState);
 
     for (int i = 0; i < m; i++) {
-      Set<String> nextStatusSet = new HashSet<>();
-      for (String status : statusSet) {
-        nextStatusSet.add(flip(status, 1, 1));
-        nextStatusSet.add(flip(status, 2, 2));
-        nextStatusSet.add(flip(status, 1, 2));
-        nextStatusSet.add(flip(status, 1, 3));
-      }
-
-      statusSet = nextStatusSet;
+      dp =
+          dp.stream()
+              .flatMap(state ->
+                  Stream.of(
+                      flip(n, state, 1, 1),
+                      flip(n, state, 2, 2),
+                      flip(n, state, 1, 2),
+                      flip(n, state, 1, 3)))
+              .collect(Collectors.toSet());
     }
-    return statusSet.size();
+
+    return dp.size();
   }
 
-  String flip(String status, int begin, int step) {
-    StringBuilder flipped = new StringBuilder(status);
-    for (int i = begin - 1; i < flipped.length(); i += step) {
-      flipped.setCharAt(i, (char) ('0' + '1' - flipped.charAt(i)));
+  BitSet flip(int n, BitSet state, int begin, int step) {
+    BitSet result = (BitSet) state.clone();
+    for (int i = begin; i <= n; i += step) {
+      result.flip(i);
     }
-    return flipped.toString();
+
+    return result;
   }
 }
