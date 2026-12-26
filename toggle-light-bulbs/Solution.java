@@ -1,19 +1,13 @@
-import java.util.Comparator;
-import java.util.HashSet;
+import java.util.BitSet;
 import java.util.List;
-import java.util.Set;
 
 class Solution {
   public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-    Set<Integer> ons = new HashSet<>();
+    BitSet state = new BitSet();
     for (int bulb : bulbs) {
-      if (ons.contains(bulb)) {
-        ons.remove(bulb);
-      } else {
-        ons.add(bulb);
-      }
+      state.flip(bulb);
     }
 
-    return ons.stream().sorted(Comparator.naturalOrder()).toList();
+    return state.stream().boxed().toList();
   }
 }
