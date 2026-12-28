@@ -6,7 +6,7 @@ class Solution {
     for (int i = 0; i < lights.length; ++i) {
       if (lights[i] != 0) {
         ++deltas[Math.max(0, i - lights[i])];
-        --deltas[Math.min(n - 1, i + lights[i]) + 1];
+        --deltas[Math.min(n, i + lights[i] + 1)];
       }
     }
 
@@ -16,7 +16,7 @@ class Solution {
       covered += deltas[i];
       if (covered == 0) {
         ++covered;
-        --deltas[Math.min(deltas.length - 1, i + 3)];
+        --deltas[Math.min(n, i + 3)];
 
         ++result;
       }
