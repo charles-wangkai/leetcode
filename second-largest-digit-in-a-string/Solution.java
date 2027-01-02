@@ -4,7 +4,7 @@ class Solution {
   public int secondHighest(String s) {
     return s.chars()
         .filter(Character::isDigit)
-        .map(ch -> ch - '0')
+        .map(c -> c - '0')
         .distinct()
         .boxed()
         .sorted(Comparator.reverseOrder())
